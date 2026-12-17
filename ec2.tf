@@ -67,7 +67,7 @@ resource "aws_instance" "my_ec2_instance" {
   user_data = file("install_nginx.sh")
 
   root_block_device {
-    volume_size = var.aws_root_storage_size
+    volume_size = var.env == "production" ? 20 : var.aws_default_root_storage_size
     volume_type = "gp3"
   }
 
@@ -92,7 +92,7 @@ depends_on = [ aws_security_group.my_security_group, aws_key_pair.my_key ]
   user_data = file("install_nginx.sh")
 
   root_block_device {
-    volume_size = var.aws_root_storage_size
+    volume_size = var.env == "production" ? 20 : var.aws_default_root_storage_size
     volume_type = "gp3"
   }
 
